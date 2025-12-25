@@ -1,0 +1,17 @@
+# Mojo build artifacts
+*.mojopkg
+main_max
+*.o
+
+# Pixi
+.pixi/
+
+# Binary files (large)
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
