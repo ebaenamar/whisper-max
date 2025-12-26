@@ -4,15 +4,20 @@ A high-performance implementation of OpenAI's Whisper-Tiny speech recognition mo
 
 ## Performance Results
 
-| Implementation | Time | Speedup |
-|----------------|------|---------|
-| **Original Mojo** | 2.15s | baseline |
-| **Mojo 25.5 + SIMD** | 0.75s | 2.9x |
-| **MAX 0.25.7** | 0.61s | 3.5x |
-| **MAX + Static Matmul** | **0.58s** | **3.7x** |
-| Python (PyTorch) | 0.48s | 4.5x |
+| Implementation | Time | vs Original | vs Python |
+|----------------|------|-------------|-----------|
+| Original Mojo | 2.15s | baseline | - |
+| Mojo 25.5 + SIMD | 0.75s | 2.9x faster | - |
+| MAX 0.25.7 | 0.61s | 3.5x faster | - |
+| **MAX + Static Matmul** | **0.60s** | **3.6x faster** | **1.8x faster** |
+| Python (Whisper) | 1.08s | 2.0x faster | baseline |
 
-**Final result: 3.7x faster than original, only 1.21x slower than PyTorch with MKL/Accelerate.**
+**Final result: Mojo is 1.8x faster than Python on the same input!**
+
+Benchmark conditions:
+- Same mel spectrogram input (`sample_input.bin`)
+- Same audio: "This is my voice on the left..."
+- macOS, Apple Silicon
 
 ## Requirements
 

@@ -9,3 +9,4 @@ version = "0.1.0"
 
 [dependencies]
 max = ">=25.7.0,<26"
+openai-whisper = ">=20250625,<20250626"
